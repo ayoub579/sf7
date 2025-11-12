@@ -1,0 +1,29 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Catégorie: {{ category.titre }}{% endblock %}
+
+{% block body %}
+<div class="container mt-4">
+    <h1>Catégorie : {{ category.titre }}</h1>
+    {% if category.description %}
+        <p><strong>Description :</strong> {{ category.description }}</p>
+    {% endif %}
+    <hr>
+    
+    <h2>Articles associés :</h2>
+    {% if category.articles|length > 0 %}
+        <ul class="list-group">
+            {% for article in category.articles %}
+                <li class="list-group-item">
+                    {{ article.nom }} - {{ article.prix }} DT
+                    <a href="{{ path('article_show', {'id': article.id}) }}" class="btn btn-sm btn-primary float-end">Voir</a>
+                </li>
+            {% endfor %}
+        </ul>
+    {% else %}
+        <p>Aucun article dans cette catégorie.</p>
+    {% endif %}
+    
+    <a href="{{ path('homepage') }}" class="btn btn-secondary mt-3">Retour à l'accueil</a>
+</div>
+{% endblock %}
