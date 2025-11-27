@@ -100,3 +100,4 @@ class LoadFixturesCommand extends Command
     }
 }
 
+

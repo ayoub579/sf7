@@ -190,3 +190,4 @@ If something doesn't work:
 3. Check port 8000 is not already in use
 4. Clear cache: `C:\xampp\php\php.exe bin\console cache:clear`
 
+
